@@ -2,13 +2,14 @@
 
 Um laboratório para quem desenvolve sistemas de vendas ou analisa pedidos. Como impedir que dois clientes comprem a última unidade? Como calcular o faturamento sem contar um pagamento duas vezes?
 
+[![Testes com PostgreSQL](https://github.com/JoaoNevesdeSiqueira/marketplace-sql/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/JoaoNevesdeSiqueira/marketplace-sql/actions/workflows/check.yml)
 [![PostgreSQL 18.7](https://img.shields.io/badge/PostgreSQL-18.7-336791)](compose.yaml)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-236957)](LICENSE)
-[English](README.en.md) · [20 consultas](docs/queries.md) · [Modelo e dicionário](docs/model.md) · [Estudo de índices](docs/performance.md)
+**[Abrir relatório interativo](https://joaonevesdesiqueira.github.io/marketplace-sql/img/marketplace.html)** · [English](README.en.md) · [20 consultas](docs/queries.md) · [Modelo e dicionário](docs/model.md) · [Estudo de índices](docs/performance.md)
 
-[![Vendas de 2025, dados fictícios](docs/img/vendas.png)](docs/img/marketplace.html)
+[![Vendas de 2025, dados fictícios](docs/img/vendas.png)](https://joaonevesdesiqueira.github.io/marketplace-sql/img/marketplace.html)
 
-Baixe o [relatório interativo](docs/img/marketplace.html) e abra o HTML no navegador. Alterne entre receita e pedidos pagos, depois selecione um mês. O arquivo funciona offline. A captura mostra maio, o mês com maior receita nesta amostra fictícia.
+Abra o [relatório online](https://joaonevesdesiqueira.github.io/marketplace-sql/img/marketplace.html) ou baixe o [arquivo HTML](docs/img/marketplace.html). Alterne entre receita e pedidos pagos, depois selecione um mês. O arquivo funciona offline. A captura mostra maio, o mês com maior receita nesta amostra fictícia.
 
 ## Experimente com Docker
 
@@ -77,7 +78,7 @@ docker compose run --rm lab scripts/archive.py backups/demo.dump --restore-into 
 
 Na instalação nativa, troque `docker compose run --rm lab` por `uv run`. O utilitário exige os binários PostgreSQL no PATH. Ele recusa sobrescrever arquivos e bancos. Use um nome novo a cada execução. Em outro cluster, prepare os grupos market_app e market_bi antes da restauração. Não restaure arquivos de origem desconhecida.
 
-O pytest cria e remove um banco de teste exclusivo. Na validação local, 35 testes passaram. A cobertura de 92,86% mede exclusivamente o executor Python market.py. O SQL é verificado pelo comportamento de constraints, gatilho, procedure, permissões e resultados das 20 consultas. O [workflow](.github/workflows/check.yml) inclui build, lint, relatório de cobertura, exportação e restauração em contêiner. A primeira execução remota depende da publicação.
+O pytest cria e remove um banco de teste exclusivo. Na validação local, 35 testes passaram. A cobertura de 92,86% mede exclusivamente o executor Python market.py. O SQL é verificado pelo comportamento de constraints, gatilho, procedure, permissões e resultados das 20 consultas. O [workflow](.github/workflows/check.yml) inclui build, lint, relatório de cobertura, exportação e restauração em contêiner.
 
 ## Próximos passos
 
