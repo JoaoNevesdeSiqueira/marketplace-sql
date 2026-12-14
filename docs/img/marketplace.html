@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace SQL · Vendas em 2025</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#172f35;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:38px 28px}header,section,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #b7c1bb;padding-bottom:18px}header strong{letter-spacing:2px;font-size:14px}header b{font-size:13px;background:#dce7df;color:#215e54;padding:5px 12px;border-radius:20px}
+h1{font:normal clamp(32px,5vw,54px) Georgia;margin:24px 0 18px;letter-spacing:-1px}
+section{border-radius:14px;background:#143a40;color:white;padding:24px 30px}
+section div{flex:1 1 180px}section div:first-child{flex-grow:1.5}small{color:#c3d8d6}strong{display:block;font-size:clamp(23px,3vw,32px);font-weight:600}
+article{background:white;border:1px solid #dee2de;border-radius:14px;margin:20px 0;padding:22px 28px}
+h2{font-size:19px;margin:0}select{padding:9px 15px;background:white;color:inherit;border:1px solid #acbbb8;border-radius:9px;font:inherit;font-size:14px}
+#bars{display:flex;align-items:end;gap:1.8%;height:230px;background:repeating-linear-gradient(to top,#e7eceb 0 1px,transparent 1px 25%);margin:22px 0 44px}
+button{flex:1;position:relative;border:0;background:#5b948b;color:#284647;border-radius:6px 6px 0 0;padding:0;cursor:pointer;min-width:0}
+button[aria-pressed=true]{background:#e4974c}button:hover,button:focus-visible{background:#246863}button span{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%)}
+output{display:block;border-top:1px solid #dee2de;padding-top:14px;font-variant-numeric:tabular-nums}
+footer{font-size:13px;color:#47646a}
+@media(max-width:600px){main{padding:16px}article,section{padding:16px}#bars{height:160px}button span{font-size:11px}header strong{font-size:11px}}
+</style>
+<main>
+<header><strong>MARKETPLACE SQL</strong><b>Dados fictícios</b></header>
+<h1>Vendas de 2025</h1>
+<section><div><small>Receita após descontos</small><strong id="total"></strong></div><div><small>Pedidos pagos</small><strong id="count"></strong></div><div><small>Tíquete médio</small><strong id="ticket"></strong></div></section>
+<article><div class="row"><h2>Desempenho mensal</h2><select aria-label="Indicador"><option value="2">Receita (R$)</option><option value="1">Pedidos pagos</option></select></div>
+<div id="bars"></div><output aria-live="polite"></output></article>
+<footer><span>Selecione uma barra para conferir os valores do mês.</span><span>PostgreSQL 18 · monthly · UTC</span></footer>
+</main>
+<script>
+const data=[[1, 8020, 796344797], [2, 7360, 729615862], [3, 7894, 780348344], [4, 7810, 775527982], [5, 8167, 803757251], [6, 7703, 757619478], [7, 7438, 740068751], [8, 7189, 712705695], [9, 6963, 686238598], [10, 7121, 707285368], [11, 7016, 691306879], [12, 7319, 725759265]],months='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' ');
+const fmt=n=>n.toLocaleString('pt-BR'),brl=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const sum=k=>data.reduce((s,r)=>s+r[k],0),q=s=>document.querySelector(s);
+q('#total').textContent=brl(sum(2));q('#count').textContent=fmt(sum(1));q('#ticket').textContent=brl(sum(2)/sum(1));
+let selected=4;
+function draw(){
+ const key=+q('select').value,max=Math.max(...data.map(r=>r[key]));
+ q('#bars').replaceChildren(...data.map((r,i)=>{
+  const b=document.createElement('button');
+  b.style.height=r[key]*100/max+'%';b.innerHTML='<span>'+months[i]+'</span>';
+  b.title=months[i]+' · '+(key===2?brl(r[2]):fmt(r[1]));b.setAttribute('aria-label',b.title);
+  b.onclick=()=>choose(i);return b;
+ }));choose(selected)
+}
+function choose(i){
+ selected=i;document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const [,n,v]=data[i];
+ q('output').textContent=months[i]+' 2025   ·   '+brl(v)+'   ·   '+fmt(n)+' pedidos   ·   Tíquete médio de '+brl(v/n)
+}
+q('select').onchange=draw;draw();
+</script></html>

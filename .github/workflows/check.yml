@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker compose config --quiet && docker compose build lab
       - run: docker compose run --rm lab
+      - run: docker compose run --rm lab scripts/report.py
+      - run: diff -u docs/img/marketplace.html reports/marketplace.html
       - run: docker compose run --rm lab -m ruff check .
       - run: docker compose run --rm lab -m ruff format --check .
       - run: docker compose run --rm lab -m pytest -q --cov=market --cov-report=term --cov-report=xml:reports/coverage.xml --cov-fail-under=70
