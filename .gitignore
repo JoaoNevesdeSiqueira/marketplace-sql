@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+*.dump
+*.pyc
+__pycache__/
+.*cache/
+.coverage
+coverage.xml
+_*/
+backups/
