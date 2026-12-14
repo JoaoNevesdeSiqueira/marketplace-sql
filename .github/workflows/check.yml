@@ -1,0 +1,24 @@
+name: Marketplace SQL
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker compose config --quiet && docker compose build lab
+      - run: docker compose run --rm lab
+      - run: docker compose run --rm lab -m ruff check .
+      - run: docker compose run --rm lab -m ruff format --check .
+      - run: docker compose run --rm lab -m pytest -q --cov=market --cov-report=term --cov-report=xml:reports/coverage.xml --cov-fail-under=70
+      - run: docker compose run --rm lab scripts/archive.py backups/check.dump
+      - run: docker compose run --rm lab scripts/archive.py backups/check.dump --restore-into market_restore_ci
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-coverage
+          path: reports/coverage.xml
+          if-no-files-found: error
+      - if: always()
+        run: docker compose down -v

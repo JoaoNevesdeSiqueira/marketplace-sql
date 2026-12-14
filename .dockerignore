@@ -1,0 +1,14 @@
+*
+!market.py
+!pyproject.toml
+!uv.lock
+!roles.sql
+!seed.sql
+!migrations
+!migrations/**
+!queries
+!queries/**
+!tests
+!tests/**
+!scripts
+!scripts/**
