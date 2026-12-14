@@ -17,5 +17,7 @@ with psycopg.connect() as db:
 template = (root / "scripts/report.html").read_text(encoding="utf8")
 dest = root / "reports/marketplace.html"
 dest.parent.mkdir(exist_ok=True)
-dest.write_text(template.replace("/*DATA*/[]", json.dumps(data)), encoding="utf8")
+dest.write_text(
+    template.replace("/*DATA*/[]", json.dumps(data)), encoding="utf8", newline="\n"
+)
 print(dest)
