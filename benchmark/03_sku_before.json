@@ -1,0 +1,89 @@
+{
+  "times_ms": [
+    11.804,
+    12.746,
+    11.859,
+    12.451,
+    12.215,
+    12.51,
+    11.684
+  ],
+  "median_plan": {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 3972.06,
+      "Total Cost": 3972.16,
+      "Plan Rows": 40,
+      "Plan Width": 8,
+      "Actual Startup Time": 12.191,
+      "Actual Total Time": 12.193,
+      "Actual Rows": 44.0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Sort Key": [
+        "order_id"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Used": 25,
+      "Sort Space Type": "Memory",
+      "Shared Hit Blocks": 1471,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Seq Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "items",
+          "Alias": "items",
+          "Startup Cost": 0.0,
+          "Total Cost": 3971.0,
+          "Plan Rows": 40,
+          "Plan Width": 8,
+          "Actual Startup Time": 0.194,
+          "Actual Total Time": 12.171,
+          "Actual Rows": 44.0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Filter": "(product_id = 42)",
+          "Rows Removed by Filter": 199956,
+          "Shared Hit Blocks": 1471,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.095,
+    "Triggers": [],
+    "Execution Time": 12.215
+  }
+}
