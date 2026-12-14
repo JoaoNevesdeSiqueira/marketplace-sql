@@ -1,0 +1,2 @@
+# Marketplace SQL
+Use uma instância isolada. Em Docker, execute `docker compose up -d --build` e confira `docker compose logs lab`. O serviço lab termina após migrar e popular. Com libpq configurada, use `uv sync --frozen`, `uv run market.py seed`, `uv run ruff check .`, `uv run ruff format --check .` e `uv run pytest -q --cov=market --cov-fail-under=70`. Gere a demonstração com `uv run scripts/report.py`. Crie nova migração para mudanças no esquema. Não altere migrações aplicadas. Mantenha as consultas de BI somente para leitura e valide os resultados com a carga 42.
