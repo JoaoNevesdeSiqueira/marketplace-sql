@@ -1,4 +1,4 @@
-FROM python:3.13.18-slim-bookworm AS build
+FROM python:3.15.3-slim-bookworm AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
 WORKDIR /lab
 ENV UV_PROJECT_ENVIRONMENT=/opt/env
