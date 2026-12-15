@@ -1,4 +1,4 @@
-# Marketplace SQL
+# ![Marketplace SQL](docs/img/cover.svg)
 
 Um laboratório para quem desenvolve sistemas de vendas ou analisa pedidos. Como impedir que dois clientes comprem a última unidade? Como calcular o faturamento sem contar um pagamento duas vezes?
 

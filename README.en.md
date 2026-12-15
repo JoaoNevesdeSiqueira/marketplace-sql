@@ -1,4 +1,4 @@
-# Marketplace SQL
+# ![Marketplace SQL](docs/img/cover-en.svg)
 
 A PostgreSQL 18 lab for backend and analytics interviews. A deterministic dataset includes 100,000 fictional orders, 200,000 line items and 90,000 payments. Explore [20 queries](docs/queries.md), [query plans](docs/performance.md) and the [interactive sales report](https://joaonevesdesiqueira.github.io/marketplace-sql/img/marketplace.html).
 
