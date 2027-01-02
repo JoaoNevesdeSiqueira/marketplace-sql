@@ -5,7 +5,7 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/env
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-FROM postgres:18.7-bookworm
+FROM postgres:19.0-bookworm
 COPY --from=build /usr/local/ /usr/local/
 COPY --from=build /opt/env/ /opt/env/
 RUN ldconfig
